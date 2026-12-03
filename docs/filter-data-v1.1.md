@@ -11,6 +11,7 @@
     },
 ```
 
+- Gộp 2 nhóm tuổi dưới cùng.
 - Dùng ordinal-encoding với mã 0-4 do tuổi có thứ tự.
 
 # Cột EdLevel
@@ -139,7 +140,7 @@ org_map = {
   "ToolCountWork": 2365,
   "AISelect": 374,
 
-- 15972 x 141
+- 15972 x 144
 - Xử lý Na còn lại sau khi chia train/test:
   <br>
   YearsCode: Med theo nhóm Age
