@@ -320,9 +320,6 @@ def main():
     print("BẢNG TỔNG HỢP KẾT QUẢ MÔ HÌNH SOFTMAX REGRESSION")
     print("=" * 72)
     print(summary_df.to_string(index=False))
-    print(f"\nĐã lưu bảng tổng hợp : {summary_path}")
-    print(f"Đã lưu báo cáo chi tiết: {report_path}")
-
 
 if __name__ == "__main__":
     try:
