@@ -117,7 +117,7 @@ org_map = {
 - multi-hot
 - Chia nhóm các giá trị thay vì multi từng giá trị
 - Việc chia nhóm phụ thuộc vào tần suất và mức độ liên quan của các giá trị
-- Giữ lại các giá trị có tần suất > 0.3.
+- Giữ lại các giá trị có tần suất > 0.03.
 - na thì để 0 tất cả cột
 
 # DatabaseHaveWorkedWith, PlatformHaveWorkedWith, WebframeHaveWorkedWith & DevEnvsHaveWorkedWith, ...
