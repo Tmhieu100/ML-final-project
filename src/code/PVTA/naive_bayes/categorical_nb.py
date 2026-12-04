@@ -14,30 +14,24 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.metrics import (
-    ConfusionMatrixDisplay,
-    accuracy_score,
-    classification_report,
-    confusion_matrix,
-    precision_recall_fscore_support,
-)
-from sklearn.model_selection import StratifiedKFold
-from sklearn.naive_bayes import BernoulliNB, CategoricalNB, GaussianNB
-from sklearn.preprocessing import KBinsDiscretizer
-
 from compare_methods import (
     CLASS_LABELS,
     CLASS_NAMES,
     CV_RANDOM_STATE,
-    DATASET_ROOT,
     PROJECT_ROOT,
-    SPLIT_RANDOM_STATE,
     load_fixed_data,
     prepare_features,
     score_predictions,
     select_binary_columns,
 )
-
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    classification_report,
+    confusion_matrix,
+)
+from sklearn.model_selection import StratifiedKFold
+from sklearn.naive_bayes import BernoulliNB, CategoricalNB, GaussianNB
+from sklearn.preprocessing import KBinsDiscretizer
 
 N_SPLITS = 5
 N_QUANTILE_BINS = 5
@@ -67,9 +61,7 @@ def categoricalize(
         )
         with warnings.catch_warnings(record=True) as captured_warnings:
             warnings.simplefilter("always", UserWarning)
-            train_binned = discretizer.fit_transform(
-                train_features[continuous_columns]
-            )
+            train_binned = discretizer.fit_transform(train_features[continuous_columns])
             valid_binned = discretizer.transform(valid_features[continuous_columns])
         DISCRETIZER_WARNINGS.extend(
             str(captured.message) for captured in captured_warnings
@@ -97,9 +89,7 @@ def categoricalize(
 
     train_categorical = pd.concat([train_binary, train_binned], axis=1)
     valid_categorical = pd.concat([valid_binary, valid_binned], axis=1)
-    valid_categorical = valid_categorical.reindex(
-        columns=train_categorical.columns
-    )
+    valid_categorical = valid_categorical.reindex(columns=train_categorical.columns)
 
     categories_per_feature = np.array(
         [2] * len(binary_columns) + actual_bins.tolist(), dtype=np.int64
@@ -124,11 +114,15 @@ def categoricalize(
         )
 
     metadata = pd.DataFrame(bin_metadata)
-    return train_categorical, valid_categorical, pd.DataFrame(
-        {
-            "feature": train_categorical.columns,
-            "min_categories": categories_per_feature,
-        }
+    return (
+        train_categorical,
+        valid_categorical,
+        pd.DataFrame(
+            {
+                "feature": train_categorical.columns,
+                "min_categories": categories_per_feature,
+            }
+        ),
     )
 
 
@@ -267,9 +261,7 @@ def evaluate_holdout(
     candidate: str,
     results_dir: Path,
 ) -> tuple[dict, pd.DataFrame | None]:
-    prepared_train, prepared_test = prepare_features(
-        raw_train, raw_test, "current"
-    )
+    prepared_train, prepared_test = prepare_features(raw_train, raw_test, "current")
     category_table = None
 
     if candidate == "GaussianNB_current_144":
@@ -281,9 +273,7 @@ def evaluate_holdout(
         X_test = prepared_test[binary_columns]
         model = BernoulliNB()
     elif candidate == "CategoricalNB_5_quantile_bins":
-        X_train, X_test, category_table = categoricalize(
-            prepared_train, prepared_test
-        )
+        X_train, X_test, category_table = categoricalize(prepared_train, prepared_test)
         model = make_categorical_model(
             category_table["min_categories"].to_numpy(dtype=np.int64)
         )
@@ -375,7 +365,8 @@ def main() -> None:
                 "128 binary features are retained as categories {0,1}; the other 16 ordinal/count features are quantile-binned using train-only edges.",
                 "CategoricalNB(alpha=1.0); min_categories is set per feature to 2 for binary features and the fitted number of bins for binned features.",
                 f"KBinsDiscretizer reduced duplicate quantile bins in {len(DISCRETIZER_WARNINGS)} fold/feature warnings; actual bin counts are in categorical_feature_schema.csv.",
-                "Unique discretizer warnings: " + " | ".join(sorted(set(DISCRETIZER_WARNINGS))),
+                "Unique discretizer warnings: "
+                + " | ".join(sorted(set(DISCRETIZER_WARNINGS))),
                 "All three predeclared models are evaluated on holdout after CV; model preference is based on CV macro F1, not holdout scores.",
                 "Holdout reuse caveat: this 70:30 test set was already inspected in earlier PVTA GaussianNB/BernoulliNB comparisons; CategoricalNB holdout metrics are exploratory, not fresh independent confirmation.",
                 "Inherited leakage remains: shared preprocessing already created Salary_Class and some vocabularies/thresholds before split.",
@@ -389,7 +380,11 @@ def main() -> None:
     print("Cross-validation summary:")
     print(cv_summary.to_string(index=False, float_format=lambda value: f"{value:.6f}"))
     print("\nHoldout summary:")
-    print(pd.DataFrame(holdout_results).to_string(index=False, float_format=lambda value: f"{value:.6f}"))
+    print(
+        pd.DataFrame(holdout_results).to_string(
+            index=False, float_format=lambda value: f"{value:.6f}"
+        )
+    )
     print(f"\nOutputs: {run_dir.relative_to(PROJECT_ROOT)}")
 
 

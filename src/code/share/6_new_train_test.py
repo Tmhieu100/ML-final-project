@@ -15,10 +15,10 @@ from sklearn.model_selection import train_test_split
 # ==============================================================================
 # CẤU HÌNH ĐƯỜNG DẪN & THAM SỐ
 # ==============================================================================
+TEST_SIZE = 0.4  # Đổi giá trị ở đây
 INPUT_PATH = Path("./src/datasets/processed_data.csv")
 CONFIG_PATH = Path("./src/datasets/encoding_config.json")
-OUTPUT_DIR = Path("./src/datasets/7030")
-TEST_SIZE = 0.3  # Đổi cả tên file bên dưới nếu đổi giá trị tỷ lệ này vs đường dẫn
+OUTPUT_DIR = Path(f"./src/datasets/{int(100 - TEST_SIZE * 100)}{int(TEST_SIZE * 100)}")
 RANDOM_STATE = 42
 
 
@@ -146,10 +146,10 @@ def main() -> None:
     # 6. LƯU TẬP TRAIN/TEST & THAM SỐ HỌC TỪ TRAIN
     # ==========================================================================
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    X_train.to_csv(OUTPUT_DIR / "X_train70.csv", index=False)
-    X_test.to_csv(OUTPUT_DIR / "X_test30.csv", index=False)
-    y_train.to_csv(OUTPUT_DIR / "y_train70.csv", index=False)
-    y_test.to_csv(OUTPUT_DIR / "y_test30.csv", index=False)
+    X_train.to_csv(OUTPUT_DIR / f"X_train{int(100 - TEST_SIZE * 100)}.csv", index=False)
+    X_test.to_csv(OUTPUT_DIR / f"X_test{int(TEST_SIZE * 100)}.csv", index=False)
+    y_train.to_csv(OUTPUT_DIR / f"y_train{int(100 - TEST_SIZE * 100)}.csv", index=False)
+    y_test.to_csv(OUTPUT_DIR / f"y_test{int(TEST_SIZE * 100)}.csv", index=False)
 
     split_artifacts = {
         "test_size": TEST_SIZE,
