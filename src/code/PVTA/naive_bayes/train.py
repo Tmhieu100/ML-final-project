@@ -22,21 +22,37 @@ from sklearn.metrics import (
 )
 from sklearn.naive_bayes import GaussianNB
 
-PROJECT_ROOT = Path(__file__).resolve().parents[4]
+
+def find_project_root() -> Path:
+    """Đi ngược từ vị trí file này lên đến thư mục có chứa src/datasets."""
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "src" / "datasets").is_dir():
+            return parent
+    raise FileNotFoundError("Không tìm thấy thư mục src/datasets ở các cấp cha.")
+
+
+PROJECT_ROOT = find_project_root()
 DATASET_ROOT = PROJECT_ROOT / "src" / "datasets"
 RESULTS_ROOT = PROJECT_ROOT / "src" / "results" / "PVTA" / "naive_bayes"
 CLASS_LABELS = [0, 1, 2]
 CLASS_NAMES = ["Thấp", "Trung bình", "Cao"]
 
+# (thư mục do file lọc dữ liệu xuất ra, % train, % test)
 EXPERIMENTS = [
-    ("6040", 60, 40),
-    ("7030", 70, 30),
-    ("8020", 80, 20),
+    ("v2_6040", 60, 40),
+    ("v2_7030", 70, 30),
+    ("v2_8020", 80, 20),
 ]
 
-# 3 kịch bản không gian đặc trưng: Dữ liệu gốc (đã chuẩn hóa), PCA, LDA
+# 2 phiên bản lọc: (khóa, phần chèn vào tên file, mô tả)
+DATA_VERSIONS = [
+    ("full", "", "có *_count"),
+    ("no_count", "_nb", "không có *_count"),
+]
+
+# 3 không gian đặc trưng: (khóa, hậu tố tên file, mô tả)
 FEATURE_VARIANTS = [
-    ("scaled", "_scaled", "Dữ liệu gốc (đã chuẩn hóa StandardScaler)"),
+    ("scaled", "_scaled", "Dữ liệu gốc (đã chuẩn hóa)"),
     ("pca", "_pca", "Giảm chiều PCA"),
     ("lda", "_lda", "Giảm chiều LDA"),
 ]
@@ -49,10 +65,10 @@ def load_experiment(
     file_suffix: str,
 ):
     folder = DATASET_ROOT / folder_name
-    x_train_path = folder / f"X_train{train_percent}{file_suffix}.csv"
-    x_test_path = folder / f"X_test{test_percent}{file_suffix}.csv"
-    y_train_path = folder / f"y_train{train_percent}.csv"
-    y_test_path = folder / f"y_test{test_percent}.csv"
+    x_train_path = folder / f"X_train_{train_percent}{file_suffix}.csv"
+    x_test_path = folder / f"X_test_{test_percent}{file_suffix}.csv"
+    y_train_path = folder / f"y_train_{train_percent}.csv"
+    y_test_path = folder / f"y_test_{test_percent}.csv"
 
     for p in (x_train_path, x_test_path, y_train_path, y_test_path):
         if not p.exists():
@@ -137,6 +153,8 @@ def run_experiment(
     folder_name: str,
     train_percent: int,
     test_percent: int,
+    version_key: str,
+    version_desc: str,
     variant_key: str,
     file_suffix: str,
     variant_desc: str,
@@ -161,11 +179,11 @@ def run_experiment(
     predict_seconds = time.perf_counter() - start
     test_metrics = evaluate_split(y_test, y_test_pred)
 
-    out_suffix = f"{train_percent}_{test_percent}_{variant_key}"
+    out_suffix = f"{train_percent}_{test_percent}_{version_key}_{variant_key}"
 
     # 1. Xuất báo cáo chi tiết cho cả Train và Test vào cùng file report
     report_text = (
-        f"GaussianNB | Train {train_percent}% / Test {test_percent}% | Dữ liệu: {variant_desc}\n"
+        f"GaussianNB | Train {train_percent}% / Test {test_percent}% | Dữ liệu: {variant_desc}, {version_desc}\n"
         f"Số dòng train: {len(X_train)}; số dòng test: {len(X_test)}; "
         f"số đặc trưng: {X_train.shape[1]}\n"
         f"Thời gian huấn luyện (giây): {train_seconds:.6f}\n"
@@ -223,7 +241,7 @@ def run_experiment(
         ax.set_ylabel("Actual class")
 
     fig.suptitle(
-        f"GaussianNB | {train_percent}%/{test_percent}% ({variant_key})",
+        f"GaussianNB | {train_percent}%/{test_percent}% ({version_key}, {variant_key})",
         fontweight="bold",
     )
     fig.tight_layout()
@@ -232,6 +250,7 @@ def run_experiment(
 
     return {
         "train_test_ratio": f"{train_percent}:{test_percent}",
+        "data_version": version_key,
         "feature_set": variant_key,
         "train_rows": len(X_train),
         "test_rows": len(X_test),
@@ -262,12 +281,15 @@ def main() -> None:
             folder,
             train_percent,
             test_percent,
+            version_key,
+            version_desc,
             variant_key,
-            file_suffix,
+            version_tag + file_suffix,
             variant_desc,
             run_dir,
         )
         for folder, train_percent, test_percent in EXPERIMENTS
+        for version_key, version_tag, version_desc in DATA_VERSIONS
         for variant_key, file_suffix, variant_desc in FEATURE_VARIANTS
     ]
 
@@ -277,6 +299,7 @@ def main() -> None:
     # Xuất thêm bảng rút gọn chuyên biệt để đối chiếu Overfit/Underfit (Train vs Test)
     overfit_cols = [
         "train_test_ratio",
+        "data_version",
         "feature_set",
         "n_features",
         "train_accuracy",
@@ -288,6 +311,15 @@ def main() -> None:
     ]
     summary[overfit_cols].to_csv(run_dir / "overfit_check_summary.csv", index=False)
 
+    # Bảng đối chiếu trực tiếp có / không có *_count
+    comparison = summary.pivot(
+        index=["train_test_ratio", "feature_set"],
+        columns="data_version",
+        values="test_f1_macro",
+    )
+    comparison["full_minus_no_count"] = comparison["full"] - comparison["no_count"]
+    comparison.to_csv(run_dir / "count_comparison_f1_macro.csv")
+
     (run_dir / "run_info.txt").write_text(
         "\n".join(
             [
@@ -295,6 +327,7 @@ def main() -> None:
                 "Parameters: priors=None, var_smoothing=1e-9 (scikit-learn defaults)",
                 "Classifier random_state: not applicable; GaussianNB is deterministic.",
                 "Input splits: existing CSV files across 60:40, 70:30, 80:20.",
+                "Data versions: full (with *_count), no_count (without *_count).",
                 "Feature variants evaluated: scaled (StandardScaler baseline), pca, lda.",
                 "Overfit/Underfit check: evaluated on both X_train and X_test (see overfit_check_summary.csv).",
                 "Test-set tuning: none.",
@@ -312,6 +345,8 @@ def main() -> None:
             index=False, float_format=lambda value: f"{value:.6f}"
         )
     )
+    print("\n=== TEST MACRO F1: CÓ vs KHÔNG CÓ *_count ===")
+    print(comparison.to_string(float_format=lambda value: f"{value:.6f}"))
     print(
         f"\nToàn bộ kết quả và file báo cáo đã lưu tại: {run_dir.relative_to(PROJECT_ROOT)}"
     )
