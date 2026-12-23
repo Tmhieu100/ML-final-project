@@ -1,0 +1,218 @@
+Country,IncomeTier
+Aruba,HighIncome
+Afghanistan,LowIncome
+Angola,LowerMiddle
+Albania,UpperMiddle
+Andorra,HighIncome
+United Arab Emirates,HighIncome
+Argentina,UpperMiddle
+Armenia,UpperMiddle
+American Samoa,HighIncome
+Antigua and Barbuda,HighIncome
+Australia,HighIncome
+Austria,HighIncome
+Azerbaijan,UpperMiddle
+Burundi,LowIncome
+Belgium,HighIncome
+Benin,LowerMiddle
+Burkina Faso,LowIncome
+Bangladesh,LowerMiddle
+Bulgaria,HighIncome
+Bahrain,HighIncome
+"Bahamas, The",HighIncome
+Bosnia and Herzegovina,UpperMiddle
+Belarus,UpperMiddle
+Belize,UpperMiddle
+Bermuda,HighIncome
+Bolivia,LowerMiddle
+Brazil,UpperMiddle
+Barbados,HighIncome
+Brunei Darussalam,HighIncome
+Bhutan,LowerMiddle
+Botswana,UpperMiddle
+Central African Republic,LowIncome
+Canada,HighIncome
+Switzerland,HighIncome
+Channel Islands,HighIncome
+Chile,HighIncome
+China,UpperMiddle
+Cote d'Ivoire,LowerMiddle
+Cameroon,LowerMiddle
+DR Congo,LowIncome
+Congo,LowerMiddle
+Colombia,UpperMiddle
+Comoros,LowerMiddle
+Cape Verde,UpperMiddle
+Costa Rica,HighIncome
+Cuba,UpperMiddle
+Curacao,HighIncome
+Cayman Islands,HighIncome
+Cyprus,HighIncome
+Czech Republic,HighIncome
+Germany,HighIncome
+Djibouti,LowerMiddle
+Dominica,UpperMiddle
+Denmark,HighIncome
+Dominican Republic,UpperMiddle
+Algeria,UpperMiddle
+Ecuador,UpperMiddle
+Egypt,LowerMiddle
+Eritrea,LowIncome
+Spain,HighIncome
+Estonia,HighIncome
+Ethiopia,LowIncome
+Finland,HighIncome
+Fiji,UpperMiddle
+France,HighIncome
+Faroe Islands,HighIncome
+"Micronesia, Fed. Sts.",UpperMiddle
+Gabon,UpperMiddle
+United Kingdom,HighIncome
+Georgia,UpperMiddle
+Ghana,LowerMiddle
+Gibraltar,HighIncome
+Guinea,LowerMiddle
+"Gambia, The",LowIncome
+Guinea-Bissau,LowIncome
+Equatorial Guinea,UpperMiddle
+Greece,HighIncome
+Grenada,UpperMiddle
+Greenland,HighIncome
+Guatemala,UpperMiddle
+Guam,HighIncome
+Guyana,HighIncome
+Hong Kong,HighIncome
+Honduras,LowerMiddle
+Croatia,HighIncome
+Haiti,LowerMiddle
+Hungary,HighIncome
+Indonesia,UpperMiddle
+Isle of Man,HighIncome
+India,LowerMiddle
+Ireland,HighIncome
+"Iran",UpperMiddle
+Iraq,UpperMiddle
+Iceland,HighIncome
+Israel,HighIncome
+Italy,HighIncome
+Jamaica,UpperMiddle
+Jordan,UpperMiddle
+Japan,HighIncome
+Kazakhstan,UpperMiddle
+Kenya,LowerMiddle
+Kyrgyzstan,LowerMiddle
+Cambodia,LowerMiddle
+Kiribati,LowerMiddle
+St. Kitts and Nevis,HighIncome
+South Korea,HighIncome
+Kuwait,HighIncome
+Laos,LowerMiddle
+Lebanon,LowerMiddle
+Liberia,LowIncome
+Libya,UpperMiddle
+St. Lucia,UpperMiddle
+Liechtenstein,HighIncome
+Sri Lanka,UpperMiddle
+Lesotho,LowerMiddle
+Lithuania,HighIncome
+Luxembourg,HighIncome
+Latvia,HighIncome
+"Macao SAR, China",HighIncome
+St. Martin (French part),HighIncome
+Morocco,LowerMiddle
+Monaco,HighIncome
+Moldova,UpperMiddle
+Madagascar,LowIncome
+Maldives,UpperMiddle
+Mexico,UpperMiddle
+Marshall Islands,UpperMiddle
+North Macedonia,UpperMiddle
+Mali,LowIncome
+Malta,HighIncome
+Myanmar,LowerMiddle
+Montenegro,UpperMiddle
+Mongolia,UpperMiddle
+Northern Mariana Islands,HighIncome
+Mozambique,LowIncome
+Mauritania,LowerMiddle
+Mauritius,UpperMiddle
+Malawi,LowIncome
+Malaysia,UpperMiddle
+Namibia,LowerMiddle
+New Caledonia,HighIncome
+Niger,LowIncome
+Nigeria,LowerMiddle
+Nicaragua,LowerMiddle
+Netherlands,HighIncome
+Norway,HighIncome
+Nepal,LowerMiddle
+Naoero,HighIncome
+New Zealand,HighIncome
+Oman,HighIncome
+Pakistan,LowerMiddle
+Panama,HighIncome
+Peru,UpperMiddle
+Philippines,UpperMiddle
+Palau,HighIncome
+Papua New Guinea,LowerMiddle
+Poland,HighIncome
+Puerto Rico (US),HighIncome
+"Korea, Dem. People's Rep.",LowIncome
+Portugal,HighIncome
+Paraguay,UpperMiddle
+West Bank and Gaza,LowerMiddle
+French Polynesia,HighIncome
+Qatar,HighIncome
+Romania,HighIncome
+Russia,HighIncome
+Rwanda,LowIncome
+Saudi Arabia,HighIncome
+Sudan,LowIncome
+Senegal,LowerMiddle
+Singapore,HighIncome
+Solomon Islands,LowerMiddle
+Sierra Leone,LowIncome
+El Salvador,UpperMiddle
+San Marino,HighIncome
+"Somalia, Fed. Rep.",LowIncome
+Serbia,UpperMiddle
+South Sudan,LowIncome
+Sao Tome and Principe,LowerMiddle
+Suriname,UpperMiddle
+Slovakia,HighIncome
+Slovenia,HighIncome
+Sweden,HighIncome
+Swaziland,LowerMiddle
+Sint Maarten (Dutch part),HighIncome
+Seychelles,HighIncome
+Syrian Arab Republic,LowIncome
+Turks and Caicos Islands,HighIncome
+Chad,LowIncome
+Togo,LowerMiddle
+Thailand,UpperMiddle
+Tajikistan,LowerMiddle
+Turkmenistan,UpperMiddle
+Timor-Leste,LowerMiddle
+Tonga,UpperMiddle
+Trinidad and Tobago,HighIncome
+Tunisia,LowerMiddle
+Turkiye,UpperMiddle
+Tuvalu,UpperMiddle
+Tanzania,LowerMiddle
+Uganda,LowIncome
+Ukraine,UpperMiddle
+Uruguay,HighIncome
+United States,HighIncome
+Uzbekistan,LowerMiddle
+St. Vincent and the Grenadines,UpperMiddle
+Venezuela,LowerMiddle
+British Virgin Islands,HighIncome
+Virgin Islands (U.S.),HighIncome
+Vietnam,UpperMiddle
+Vanuatu,LowerMiddle
+Samoa,UpperMiddle
+Kosovo,UpperMiddle
+"Yemen, Rep.",LowIncome
+South Africa,UpperMiddle
+Zambia,LowerMiddle
+Zimbabwe,LowerMiddle
